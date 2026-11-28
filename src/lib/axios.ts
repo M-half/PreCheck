@@ -32,7 +32,11 @@ async function request<T>(
   body?: unknown,
   customHeaders?: Record<string, string>
 ): Promise<T> {
-  const endpoint = url.startsWith("/") ? `/api${url}` : `/api/${url}`;
+  const endpoint = url.startsWith("/api")
+    ? url
+    : url.startsWith("/")
+    ? `/api${url}`
+    : `/api/${url}`;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...customHeaders,

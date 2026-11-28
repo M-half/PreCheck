@@ -51,10 +51,20 @@ export function useAuthStore() {
     }
   }, []);
 
+  const logout = async () => {
+    try {
+      await fetch("/api/auth/signout", { method: "POST" });
+    } catch {
+      // Ignored
+    }
+    setUser(null);
+  };
+
   return {
     user,
     loading,
     setUser,
     fetchMe,
+    logout,
   };
 }

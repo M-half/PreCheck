@@ -17,8 +17,8 @@
 | Sprint | Fokus Utama | Total Task | Estimasi Story Points | Status |
 |---|---|:---:|:---:|:---:|
 | **Sprint 0** | Fondasi Teknis, Drizzle, Auth.js v5 (JWT 5 Peran), withApi Wrapper & Proxy | 8 Task | 34 SP | **SELESAI (DONE)** |
-| **Sprint 1** | Modul Mitra: Pengajuan Stepper Form, Foto Berslot, Resi Kirim | 9 Task | 36 SP | Ready / Next |
-| **Sprint 2** | Penerimaan Gudang, QC Workspace Pakaian, Double Verification Matrix, Keputusan QC | 10 Task | 42 SP | Backlog |
+| **Sprint 1** | Modul Mitra: Pengajuan Stepper Form, Foto Berslot, Resi Kirim | 9 Task | 36 SP | **SELESAI (DONE)** |
+| **Sprint 2** | Penerimaan Gudang, QC Workspace Pakaian, Double Verification Matrix, Keputusan QC | 10 Task | 42 SP | Ready / Next |
 | **Sprint 3** | Kurasi Harga Konsinyasi (AdminKatalog), Komisi 20%, Publikasi Produk | 8 Task | 35 SP | Backlog |
 | **Sprint 4** | Katalog Publik SEO, Detail Produk QC Viewer, QC Disclaimer, Keranjang Multi-Barang | 9 Task | 40 SP | Backlog |
 | **Sprint 5** | Checkout Reservasi 24 Jam Atomik, Pembayaran Simulasi, Verifikasi AdminKeuangan, Pengemasan & Resi AdminQC | 9 Task | 38 SP | Backlog |
@@ -53,23 +53,24 @@
 
 ## SPRINT 1: Pengajuan Pakaian Konsinyasi & Pelacakan Pengiriman Mitra
 > **Sprint Goal:** Menyediakan alur bagi Mitra untuk mengajukan pakaian preloved melalui formulir stepper multi-langkah (termasuk jenis pakaian, merek, ukuran, bahan, warna, kelengkapan, kebersihan, catatan cacat, deklarasi benar, dan foto awal), serta input nomor resi pengiriman fisik ke gudang PreCheck.
+> **Status:** SELESAI (100% DONE — Build & Typecheck Passed)
 
-| Task ID | Story ID | Area | Judul Task | Estimasi |
-|---|---|---|---|:---:|
-| `TSK-S1-01` | US-007 | Backend | Skema Drizzle tabel `pengajuan`, `pengajuan_foto`, dan pgEnum `jenis_pakaian` (`KAOS`, `KEMEJA`, `CELANA`, `JAKET`, `HOODIE`, `LAINNYA`) serta `pengajuan_status` | 5 SP / 6 jam |
-| `TSK-S1-02` | US-007 | Backend | Pembuatan repository `pengajuan.repository.ts` untuk operasi CRUD pengajuan dan filter kepemilikan mitra | 3 SP / 4 jam |
-| `TSK-S1-03` | US-008 | Backend | Skema validasi Zod pengajuan pakaian (`src/features/pengajuan/schemas/pengajuan.schema.ts`) dengan snake_case | 3 SP / 4 jam |
-| `TSK-S1-04` | US-008 | Backend | Implementasi `pengajuan.service.ts` dengan penegakan status machine `DRAFT → DIAJUKAN → DIKIRIM → DIBATALKAN` | 5 SP / 6 jam |
-| `TSK-S1-05` | US-008 | Backend | Pembuatan Route Handlers pengajuan: `GET,POST /api/pengajuan`, `GET,PATCH /api/pengajuan/[id]`, `POST /api/pengajuan/[id]/{submit,kirim,batal}` | 5 SP / 6 jam |
-| `TSK-S1-06` | US-010 | Fullstack | Endpoint token upload Vercel Blob (`POST /api/upload`) dan hook klien `useBlobUpload` di `@/features/upload/` | 3 SP / 4 jam |
-| `TSK-S1-07` | US-010 | Frontend | Pembuatan komponen `ImageUpload` berslot terarah (`depan`, `belakang`, `label_ukuran`, `cacat`) disertai panduan `PhotoGuide` | 4 SP / 5 jam |
-| `TSK-S1-08` | US-009 | Frontend | Formulir Stepper Pengajuan Pakaian Mitra (`Langkah 1 s.d. 3`) dengan penyimpanan draf lokal dan validasi React Hook Form + Zod | 5 SP / 7 jam |
-| `TSK-S1-09` | US-011 | Frontend | Dasbor daftar pengajuan pakaian mitra (`/dashboard/pengajuan`), detail pengajuan, modal input resi ekspedisi, dan timeline status | 3 SP / 4 jam |
+| Task ID | Story ID | Area | Judul Task | Estimasi | Status |
+|---|---|---|---|:---:|:---:|
+| `TSK-S1-01` | US-007 | Backend | Skema Drizzle tabel `pengajuan`, `pengajuan_foto`, dan pgEnum `jenis_pakaian` (`KAOS`, `KEMEJA`, `CELANA`, `JAKET`, `HOODIE`, `LAINNYA`) serta `pengajuan_status` | 5 SP / 6 jam | **DONE** |
+| `TSK-S1-02` | US-007 | Backend | Pembuatan repository `pengajuan.repository.ts` untuk operasi CRUD pengajuan dan filter kepemilikan mitra | 3 SP / 4 jam | **DONE** |
+| `TSK-S1-03` | US-008 | Backend | Skema validasi Zod pengajuan pakaian (`src/features/pengajuan/schemas/pengajuan.schema.ts`) dengan snake_case | 3 SP / 4 jam | **DONE** |
+| `TSK-S1-04` | US-008 | Backend | Implementasi `pengajuan.service.ts` dengan penegakan status machine `DRAFT → DIAJUKAN → DIKIRIM → DIBATALKAN` | 5 SP / 6 jam | **DONE** |
+| `TSK-S1-05` | US-008 | Backend | Pembuatan Route Handlers pengajuan: `GET,POST /api/pengajuan`, `GET,PATCH /api/pengajuan/[id]`, `POST /api/pengajuan/[id]/{submit,kirim,batal}` | 5 SP / 6 jam | **DONE** |
+| `TSK-S1-06` | US-010 | Fullstack | Endpoint token upload Vercel Blob (`POST /api/upload`) dan hook klien `useBlobUpload` di `@/features/upload/` | 3 SP / 4 jam | **DONE** |
+| `TSK-S1-07` | US-010 | Frontend | Pembuatan komponen `ImageUpload` berslot terarah (`depan`, `belakang`, `label_ukuran`, `cacat`) disertai panduan `PhotoGuide` | 4 SP / 5 jam | **DONE** |
+| `TSK-S1-08` | US-009 | Frontend | Formulir Stepper Pengajuan Pakaian Mitra (`Langkah 1 s.d. 3`) dengan penyimpanan draf lokal dan validasi React Hook Form + Zod | 5 SP / 7 jam | **DONE** |
+| `TSK-S1-09` | US-011 | Frontend | Dasbor daftar pengajuan pakaian mitra (`/dashboard/pengajuan`), detail pengajuan, modal input resi ekspedisi, dan timeline status | 3 SP / 4 jam | **DONE** |
 
 #### Checklist Penerimaan Sprint 1:
-- [ ] Mitra dapat menyimpan draft pengajuan dan melanjutkan pengisian di kemudian waktu.
-- [ ] Pengajuan hanya dapat di-submit jika foto wajib (depan, belakang, label ukuran) dan deklarasi kebenaran telah dicentang.
-- [ ] Mitra dapat memasukkan nomor resi ekspedisi yang mengubah status menjadi `DIKIRIM`.
+- [x] Mitra dapat menyimpan draft pengajuan dan melanjutkan pengisian di kemudian waktu.
+- [x] Pengajuan hanya dapat di-submit jika foto wajib (depan, belakang, label ukuran) dan deklarasi kebenaran telah dicentang.
+- [x] Mitra dapat memasukkan nomor resi ekspedisi yang mengubah status menjadi `DIKIRIM`.
 
 ---
 
