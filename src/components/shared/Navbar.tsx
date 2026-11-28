@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useAuthStore } from "@/stores/auth.store";
+import { useCartStore } from "@/stores/cart.store";
 import { signOut } from "next-auth/react";
 
 export default function Navbar() {
   const { user, loading } = useAuthStore();
+  const { totalItems } = useCartStore();
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-gray-100 bg-white/95 backdrop-blur-md">
@@ -37,7 +39,7 @@ export default function Navbar() {
             <div className="flex items-center gap-3">
               <Link
                 href="/keranjang"
-                className="rounded-lg p-2 text-gray-700 hover:bg-gray-100 transition"
+                className="relative rounded-lg p-2 text-gray-700 hover:bg-gray-100 transition"
                 aria-label="Keranjang Belanja"
               >
                 <svg
@@ -55,6 +57,11 @@ export default function Navbar() {
                   <circle cx="19" cy="21" r="1" />
                   <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                 </svg>
+                {totalItems > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-teal-600 text-[10px] font-bold text-white">
+                    {totalItems}
+                  </span>
+                )}
               </Link>
               <Link
                 href="/dashboard"

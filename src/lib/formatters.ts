@@ -7,6 +7,8 @@ export function formatIDR(amount: number): string {
   }).format(amount);
 }
 
+export const formatRupiah = formatIDR;
+
 export function formatDate(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
   return new Intl.DateTimeFormat("id-ID", {

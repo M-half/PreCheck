@@ -13,10 +13,13 @@ export type PengajuanStatus =
   | "DITERIMA"
   | "VERIFIKASI_DOKUMEN"
   | "PERLU_DILENGKAPI"
+  | "DIPERIKSA"
   | "QC_PROSES"
   | "LAYAK"
   | "PERLU_DITINJAU"
   | "DITOLAK"
+  | "DIKEMBALIKAN"
+  | "DITAYANGKAN"
   | "DIBATALKAN";
 
 export interface PengajuanFoto {
@@ -45,6 +48,7 @@ export interface PengajuanItem {
   nomorResi: string | null;
   kurirPengirim: string | null;
   tanggalKirim: string | null;
+  kondisiKemasan?: string | null;
   catatanAdmin: string | null;
   createdAt: string;
   updatedAt: string;
