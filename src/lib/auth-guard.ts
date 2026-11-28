@@ -25,9 +25,9 @@ export async function requireAuth() {
   return session.user;
 }
 
-export async function requireRole(allowedRoles: ("MITRA" | "PEMBELI" | "ADMIN")[]) {
+export async function requireRole(allowedRoles: (string)[]) {
   const user = await requireAuth();
-  if (!allowedRoles.includes(user.role)) {
+  if (!allowedRoles.map((r) => r.toLowerCase()).includes(user.role.toLowerCase())) {
     throw new ForbiddenError(
       `Peran '${user.role}' tidak berwenang. Diperlukan peran: ${allowedRoles.join(", ")}`
     );

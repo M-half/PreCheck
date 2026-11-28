@@ -85,7 +85,8 @@ export async function resolveComplaintAction(input: ResolveComplaintInput) {
 export async function getMyOrdersAction() {
   try {
     const user = await requireAuth();
-    const role = user.role === "PEMBELI" ? "BUYER" : user.role === "MITRA" ? "PARTNER" : "ADMIN";
+    const r = String(user.role).toUpperCase();
+    const role = r === "PEMBELI" ? "BUYER" : r === "MITRA" ? "PARTNER" : "ADMIN";
     const orders = await listUserOrders(user.id, role);
     return { success: true, data: orders };
   } catch (error: any) {
