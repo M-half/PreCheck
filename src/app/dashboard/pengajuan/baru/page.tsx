@@ -1,5 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 import { PengajuanStepperForm } from "@/features/pengajuan/components/PengajuanStepperForm";
 
 export const metadata = {
@@ -7,7 +9,14 @@ export const metadata = {
   description: "Formulir konsinyasi pakaian preloved PreCheck dengan Double Verification",
 };
 
-export default function BaruPengajuanPage() {
+export default async function BaruPengajuanPage() {
+  const session = await auth();
+
+  // Hanya Mitra yang memiliki wewenang mengajukan pakaian baru
+  if (session?.user?.role !== "Mitra") {
+    redirect("/dashboard");
+  }
+
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">

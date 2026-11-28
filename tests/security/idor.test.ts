@@ -35,6 +35,30 @@ describe("Audit Keamanan Server - Proteksi IDOR & Otorisasi RBAC", () => {
         assertHasRole(katalogUser, ["AdminKeuangan"]);
       }).toThrow(ForbiddenError);
     });
+
+    test("Mitra dilarang mengakses modul gudang AdminQC, kurasi AdminKatalog, atau keuangan", () => {
+      const mitraUser = { id: "user-mitra-1", name: "Mitra Konsinyasi", email: "mitra@precheck.id", role: "Mitra" as Role };
+
+      expect(() => {
+        assertHasRole(mitraUser, ["AdminQC"]);
+      }).toThrow(ForbiddenError);
+
+      expect(() => {
+        assertHasRole(mitraUser, ["AdminKatalog"]);
+      }).toThrow(ForbiddenError);
+
+      expect(() => {
+        assertHasRole(mitraUser, ["AdminKeuangan"]);
+      }).toThrow(ForbiddenError);
+    });
+
+    test("Admin Keuangan dilarang mengubah keputusan kelayakan mutu QC", () => {
+      const keuanganUser = { id: "user-keu-1", name: "Keuangan Staff", email: "keuangan@precheck.id", role: "AdminKeuangan" as Role };
+
+      expect(() => {
+        assertHasRole(keuanganUser, ["AdminQC"]);
+      }).toThrow(ForbiddenError);
+    });
   });
 
   describe("Insecure Direct Object Reference (IDOR) Ownership Check", () => {

@@ -2,14 +2,30 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth.store";
 import { pengajuanApi } from "@/features/pengajuan/api/pengajuan.api";
 import { PengajuanItem } from "@/features/pengajuan/types";
 
 export default function DashboardOverviewPage() {
+  const router = useRouter();
   const { user } = useAuthStore();
   const [items, setItems] = useState<PengajuanItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  // Otomatis arahkan setiap peran ke workspace operasional utamanya
+  useEffect(() => {
+    if (!user) return;
+    if (user.role === "Pembeli") {
+      router.replace("/pesanan");
+    } else if (user.role === "AdminQC") {
+      router.replace("/dashboard/qc/penerimaan");
+    } else if (user.role === "AdminKatalog") {
+      router.replace("/dashboard/katalog/kurasi");
+    } else if (user.role === "AdminKeuangan") {
+      router.replace("/dashboard/keuangan/pembayaran");
+    }
+  }, [user, router]);
 
   useEffect(() => {
     async function loadData() {
