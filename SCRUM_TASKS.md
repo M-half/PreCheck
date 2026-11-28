@@ -21,8 +21,8 @@
 | **Sprint 2** | Penerimaan Gudang, QC Workspace Pakaian, Double Verification Matrix, Keputusan QC | 10 Task | 42 SP | **SELESAI (DONE)** |
 | **Sprint 3** | Kurasi Harga Konsinyasi (AdminKatalog), Komisi 20%, Publikasi Produk | 8 Task | 35 SP | **SELESAI (DONE)** |
 | **Sprint 4** | Katalog Publik SEO, Detail Produk QC Viewer, QC Disclaimer, Keranjang Multi-Barang | 9 Task | 40 SP | **SELESAI (DONE)** |
-| **Sprint 5** | Checkout Reservasi 24 Jam Atomik, Pembayaran Simulasi, Verifikasi AdminKeuangan, Pengemasan & Resi AdminQC | 9 Task | 38 SP | Ready / Next |
-| **Sprint 6** | Konfirmasi Selesai, Jendela Komplain 2x24 Jam, Investigasi AdminKatalog, Refund AdminKeuangan, Ulasan | 9 Task | 37 SP | Backlog |
+| **Sprint 5** | Checkout Reservasi 24 Jam Atomik, Pembayaran Simulasi, Verifikasi AdminKeuangan, Pengemasan & Resi AdminQC | 9 Task | 38 SP | **SELESAI (DONE)** |
+| **Sprint 6** | Konfirmasi Selesai, Jendela Komplain 2x24 Jam, Investigasi AdminKatalog, Refund AdminKeuangan, Ulasan | 9 Task | 37 SP | Ready / Next |
 | **Sprint 7** | Otomasi Vercel Cron, Uji Konkurensi Database, Audit Aksesibilitas WCAG 2.1 AA, Eksekusi 10 Skenario UAT | 8 Task | 38 SP | Backlog |
 | **Sprint 8** | Remediasi Bug UAT, Migrasi & Seed Database Produksi, Deployment Vercel, Smoke Test, Handover | 6 Task | 24 SP | Backlog |
 | **TOTAL** | **Siklus Lengkap dari Awal hingga Selesai Rilis** | **76 Task** | **324 SP** | **Sprint 0 Selesai** |
@@ -145,23 +145,24 @@
 
 ## SPRINT 5: Checkout Reservasi 24 Jam & Simulasi Pembayaran Internal
 > **Sprint Goal:** Menyediakan alur checkout dengan reservasi atomik database selama 24 jam (stok pakaian = 1), pengiriman bukti pembayaran simulasi oleh pembeli, verifikasi pembayaran oleh `AdminKeuangan`, dan antrean pengemasan/pengiriman oleh `AdminQC`.
+> **Status:** SELESAI (100% DONE — Build & Typecheck Passed)
 
-| Task ID | Story ID | Area | Judul Task | Estimasi |
-|---|---|---|---|:---:|
-| `TSK-S5-01` | US-032 | Backend | Skema Drizzle tabel `pesanan`, `pesanan_item`, `pembayaran`, `pengiriman`, dan pgEnum `pesanan_status` | 5 SP / 6 jam |
-| `TSK-S5-02` | US-032 | Backend | Implementasi transaksi checkout atomik di `pesanan.service.ts`: guarded update `produk SET status='DIPESAN' WHERE id=? AND status='TERSEDIA'` dengan rollback menyeluruh jika ada item yang gagal | 6 SP / 8 jam |
-| `TSK-S5-03` | US-032 | Backend | Route Handlers pesanan: `POST /api/pesanan` (checkout), `GET /api/pesanan`, `GET /api/pesanan/[id]`, `POST /api/pesanan/[id]/batal` | 4 SP / 5 jam |
-| `TSK-S5-04` | US-034 | Fullstack | Route Handler & form upload bukti pembayaran simulasi pembeli: `POST /api/pesanan/[id]/pembayaran` (status berubah ke `MENUNGGU_VERIFIKASI`) | 4 SP / 5 jam |
-| `TSK-S5-05` | US-035 | Fullstack | Modul verifikasi pembayaran AdminKeuangan: antrean pembayaran `GET /api/pembayaran` dan aksi `POST /api/pembayaran/[id]/verifikasi` (status `DIBAYAR`, produk `TERJUAL`) | 5 SP / 6 jam |
-| `TSK-S5-06` | US-036 | Fullstack | Antrean pesanan untuk dikemas dan dikirim bagi AdminQC: `POST /api/pesanan/[id]/kemas` dan `POST /api/pesanan/[id]/kirim` (input resi kurir simulasi) | 4 SP / 5 jam |
-| `TSK-S5-07` | US-033 | Frontend | Halaman Checkout Pembeli (`src/app/(buyer)/checkout/page.tsx`): ringkasan belanja, input alamat kirim, dan tampilan timer reservasi 24 jam | 4 SP / 5 jam |
-| `TSK-S5-08` | US-037 | Frontend | Halaman Riwayat & Detail Pesanan Pembeli (`src/app/(buyer)/pesanan/[id]/page.tsx`): `StatusTimeline` pengiriman dan instruksi bayar simulasi | 3 SP / 4 jam |
-| `TSK-S5-09` | US-035 | Frontend | Dasbor verifikasi pembayaran bagi AdminKeuangan (`/dashboard/pembayaran`) dengan tombol Setujui dan Tolak | 3 SP / 4 jam |
+| Task ID | Story ID | Area | Judul Task | Estimasi | Status |
+|---|---|---|---|:---:|:---:|
+| `TSK-S5-01` | US-032 | Backend | Skema Drizzle tabel `pesanan`, `pesanan_item`, `pembayaran`, `pengiriman`, dan pgEnum `pesanan_status` | 5 SP / 6 jam | **DONE** |
+| `TSK-S5-02` | US-032 | Backend | Implementasi transaksi checkout atomik di `pesanan.service.ts`: guarded update `produk SET status='DIPESAN' WHERE id=? AND status='TERSEDIA'` dengan rollback menyeluruh jika ada item yang gagal | 6 SP / 8 jam | **DONE** |
+| `TSK-S5-03` | US-032 | Backend | Route Handlers pesanan: `POST /api/pesanan` (checkout), `GET /api/pesanan`, `GET /api/pesanan/[id]`, `POST /api/pesanan/[id]/batal` | 4 SP / 5 jam | **DONE** |
+| `TSK-S5-04` | US-034 | Fullstack | Route Handler & form upload bukti pembayaran simulasi pembeli: `POST /api/pesanan/[id]/pembayaran` (status berubah ke `MENUNGGU_VERIFIKASI`) | 4 SP / 5 jam | **DONE** |
+| `TSK-S5-05` | US-035 | Fullstack | Modul verifikasi pembayaran AdminKeuangan: antrean pembayaran `GET /api/pembayaran` dan aksi `POST /api/pembayaran/[id]/verifikasi` (status `DIBAYAR`, produk `TERJUAL`) | 5 SP / 6 jam | **DONE** |
+| `TSK-S5-06` | US-036 | Fullstack | Antrean pesanan untuk dikemas dan dikirim bagi AdminQC: `POST /api/pesanan/[id]/kemas` dan `POST /api/pesanan/[id]/kirim` (input resi kurir simulasi) | 4 SP / 5 jam | **DONE** |
+| `TSK-S5-07` | US-033 | Frontend | Halaman Checkout Pembeli (`src/app/(buyer)/checkout/page.tsx`): ringkasan belanja, input alamat kirim, dan tampilan timer reservasi 24 jam | 4 SP / 5 jam | **DONE** |
+| `TSK-S5-08` | US-037 | Frontend | Halaman Riwayat & Detail Pesanan Pembeli (`src/app/(buyer)/pesanan/[id]/page.tsx`): `StatusTimeline` pengiriman dan instruksi bayar simulasi | 3 SP / 4 jam | **DONE** |
+| `TSK-S5-09` | US-035 | Frontend | Dasbor verifikasi pembayaran bagi AdminKeuangan (`/dashboard/pembayaran`) dengan tombol Setujui dan Tolak | 3 SP / 4 jam | **DONE** |
 
 #### Checklist Penerimaan Sprint 5:
-- [ ] Checkout berhasil mengunci status pakaian menjadi `DIPESAN` selama 24 jam.
-- [ ] Jika stok pakaian telah dipesan orang lain, checkout menolak dengan error `409 Conflict`.
-- [ ] Verifikasi pembayaran oleh AdminKeuangan mengubah status pesanan ke `DIBAYAR` dan status pakaian ke `TERJUAL`.
+- [x] Checkout berhasil mengunci status pakaian menjadi `DIPESAN` selama 24 jam.
+- [x] Jika stok pakaian telah dipesan orang lain, checkout menolak dengan error `409 Conflict`.
+- [x] Verifikasi pembayaran oleh AdminKeuangan mengubah status pesanan ke `DIBAYAR` dan status pakaian ke `TERJUAL`.
 
 ---
 

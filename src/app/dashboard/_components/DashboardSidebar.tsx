@@ -22,7 +22,7 @@ export function DashboardSidebar() {
     { label: "Antrean Penerimaan", href: "/dashboard/qc/penerimaan", icon: "📥" },
     { label: "Verifikasi Data", href: "/dashboard/qc/verifikasi", icon: "📑" },
     { label: "Pemeriksaan Fisik QC", href: "/dashboard/qc/inspeksi", icon: "🔍" },
-    { label: "Riwayat QC", href: "/dashboard/qc/riwayat", icon: "📋" },
+    { label: "Pengemasan Pesanan", href: "/dashboard/qc/pengemasan", icon: "📦" },
   ];
 
   const adminKatalogNav = [
