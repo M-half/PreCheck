@@ -21,6 +21,7 @@
 
 <p align="center">
   <a href="./tests"><img src="https://img.shields.io/badge/Tests-34%20Passing%20(100%25)-success?style=flat-square" alt="Tests"/></a>
+  <a href="./docs/UAT_TEST_CASES.md"><img src="https://img.shields.io/badge/UAT_Tasks-10%20Scenarios%20PASS-blue?style=flat-square" alt="UAT Tasks"/></a>
   <a href="./docs/SUS_EVALUATION_REPORT.md"><img src="https://img.shields.io/badge/SUS_Score-85.5%20%7C%20Grade_A-emerald?style=flat-square" alt="SUS Score"/></a>
   <a href="#-aksesibilitas--wcag-21-aa"><img src="https://img.shields.io/badge/Accessibility-WCAG_2.1_AA-purple?style=flat-square" alt="Accessibility"/></a>
   <a href="./vercel.json"><img src="https://img.shields.io/badge/Vercel_Cron-Active-black?style=flat-square&logo=vercel" alt="Vercel Cron"/></a>
