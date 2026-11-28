@@ -1,4 +1,6 @@
 import React from "react";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 import { DashboardHeader } from "./_components/DashboardHeader";
 import { DashboardSidebar } from "./_components/DashboardSidebar";
 
@@ -7,11 +9,23 @@ export const metadata = {
   description: "Portal Dashboard PreCheck untuk Mitra dan Pengelola",
 };
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth();
+
+  // 1. Pengguna belum login dialihkan ke halaman masuk
+  if (!session?.user) {
+    redirect("/masuk?next=/dashboard");
+  }
+
+  // 2. Peran Pembeli dilarang keras mengakses dashboard (dialihkan ke halaman pesanan)
+  if (session.user.role === "Pembeli") {
+    redirect("/pesanan");
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <DashboardHeader />

@@ -64,10 +64,10 @@ export default function Navbar() {
                 )}
               </Link>
               <Link
-                href="/dashboard"
+                href={user.role === "Pembeli" ? "/pesanan" : "/dashboard"}
                 className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-800 hover:bg-gray-50 transition"
               >
-                {user.role} ({user.name.split(" ")[0]})
+                {user.role === "Pembeli" ? "Pesanan Saya" : `${user.role} (${user.name.split(" ")[0]})`}
               </Link>
               <button
                 onClick={() => signOut({ callbackUrl: "/" })}

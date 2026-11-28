@@ -30,8 +30,23 @@ function LoginForm() {
       if (res?.error) {
         setError("Email atau password yang Anda masukkan salah.");
       } else {
-        router.push(next);
-        router.refresh();
+        // Cek peran pengguna untuk rute pengalihan
+        try {
+          const meRes = await fetch("/api/auth/me");
+          const meData = await meRes.json();
+          const userRole = meData?.data?.role;
+
+          let targetUrl = next;
+          // Pembeli tidak memiliki akses ke dashboard
+          if (userRole === "Pembeli" && (!searchParams.get("next") || next === "/dashboard")) {
+            targetUrl = "/pesanan";
+          }
+          router.push(targetUrl);
+          router.refresh();
+        } catch {
+          router.push(next === "/dashboard" ? "/pesanan" : next);
+          router.refresh();
+        }
       }
     } catch {
       setError("Terjadi kesalahan saat masuk. Silakan coba lagi.");

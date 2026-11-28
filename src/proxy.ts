@@ -23,9 +23,9 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // 2. Authenticated user visiting /masuk or /daftar -> redirect
+  // 2. Authenticated user visiting /masuk or /daftar -> redirect to home
   if (token && isAuthPage) {
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+    return NextResponse.redirect(new URL("/", req.url));
   }
 
   return NextResponse.next();

@@ -33,7 +33,8 @@ export function DashboardSidebar() {
 
   const adminKeuanganNav = [
     { label: "Verifikasi Pembayaran", href: "/dashboard/keuangan/pembayaran", icon: "💳" },
-    { label: "Pencairan Mitra", href: "/dashboard/keuangan/payout", icon: "💸" },
+    { label: "Eksekusi Refund", href: "/dashboard/keuangan/refund", icon: "💸" },
+    { label: "Pencairan Mitra", href: "/dashboard/keuangan/payout", icon: "💰" },
     { label: "Laporan Keuangan", href: "/dashboard/keuangan/laporan", icon: "📈" },
   ];
 

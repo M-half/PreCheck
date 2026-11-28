@@ -79,6 +79,48 @@ export default function DetailPesananBuyerPage() {
     }
   };
 
+  const [rating, setRating] = useState(5);
+  const [komentarUlasan, setKomentarUlasan] = useState("");
+  const [isSubmittingUlasan, setIsSubmittingUlasan] = useState(false);
+  const [ulasanSukses, setUlasanSukses] = useState(false);
+
+  const handleKonfirmasiTerima = async () => {
+    if (!confirm("Apakah pakaian pesanan Anda telah tiba dalam kondisi baik dan sesuai?")) return;
+    try {
+      const res = await fetch(`/api/pesanan/${id}/terima`, { method: "POST" });
+      const json = await res.json();
+      if (json.success) {
+        alert("Terima kasih! Pesanan telah selesai.");
+        fetchOrder();
+      }
+    } catch {
+      alert("Gagal mengonfirmasi pesanan");
+    }
+  };
+
+  const handleKirimUlasan = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmittingUlasan(true);
+    try {
+      const res = await fetch(`/api/pesanan/${id}/ulasan`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating, komentar: komentarUlasan }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        alert("Ulasan Anda berhasil dikirim! Terima kasih atas kepercayaannya.");
+        setUlasanSukses(true);
+      } else {
+        alert(json.error?.message || "Gagal mengirim ulasan");
+      }
+    } catch {
+      alert("Gagal mengirim ulasan");
+    } finally {
+      setIsSubmittingUlasan(false);
+    }
+  };
+
   const handleBatal = async () => {
     if (!confirm("Apakah Anda yakin ingin membatalkan pesanan ini? Stok pakaian akan kembali tersedia untuk pembeli lain.")) return;
 
@@ -146,7 +188,7 @@ export default function DetailPesananBuyerPage() {
 
       {/* Info Status Pengiriman if shipped */}
       {order.pengiriman?.nomorResi && (
-        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-between text-xs">
+        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3">
             <span className="text-2xl">🚚</span>
             <div>
@@ -154,9 +196,68 @@ export default function DetailPesananBuyerPage() {
               <p className="font-mono text-indigo-800">Nomor Resi: <strong className="font-extrabold">{order.pengiriman.nomorResi}</strong></p>
             </div>
           </div>
-          <span className="bg-white px-2.5 py-1 rounded-md text-[11px] font-bold text-indigo-800 border border-indigo-200">
-            Kurir Ekspedisi
-          </span>
+          {order.status === "DIKIRIM" && (
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleKonfirmasiTerima}
+                className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg shadow-xs cursor-pointer"
+              >
+                ✓ Selesai & Sesuai
+              </button>
+              <Link
+                href={`/pesanan/${order.id}/komplain`}
+                className="px-3.5 py-1.5 bg-white border border-rose-300 text-rose-600 hover:bg-rose-50 font-bold rounded-lg shadow-xs"
+              >
+                ⚠️ Ajukan Komplain
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Ulasan Form if SELESAI */}
+      {order.status === "SELESAI" && !ulasanSukses && (
+        <div className="rounded-2xl border border-teal-200 bg-teal-50/40 p-5 shadow-xs space-y-3">
+          <h4 className="font-bold text-slate-900 text-sm">Beri Ulasan Kepuasan Pakaian</h4>
+          <p className="text-xs text-slate-600">Bagaimana kesesuaian kondisi fisik pakaian dengan laporan QC PreCheck?</p>
+          <form onSubmit={handleKirimUlasan} className="space-y-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-slate-700">Rating:</span>
+              <div className="flex gap-1">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setRating(star)}
+                    className={`text-xl cursor-pointer ${star <= rating ? "text-amber-400" : "text-slate-300"}`}
+                  >
+                    ★
+                  </button>
+                ))}
+              </div>
+            </div>
+            <textarea
+              value={komentarUlasan}
+              onChange={(e) => setKomentarUlasan(e.target.value)}
+              placeholder="Ceritakan pengalaman Anda membeli pakaian konsinyasi di PreCheck..."
+              rows={2}
+              className="w-full text-xs rounded-lg border border-slate-200 px-3 py-2 text-slate-800 bg-white"
+              required
+            />
+            <button
+              type="submit"
+              disabled={isSubmittingUlasan}
+              className="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-lg shadow-xs"
+            >
+              {isSubmittingUlasan ? "Mengirimkan..." : "Kirim Ulasan Bintang"}
+            </button>
+          </form>
+        </div>
+      )}
+
+      {ulasanSukses && (
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium">
+          ✓ Terima kasih atas ulasan bintang Anda! Penilaian Anda sangat berarti bagi pembeli dan mitra konsinyasi.
         </div>
       )}
 

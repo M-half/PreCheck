@@ -137,7 +137,11 @@ export function withApi<TBody = unknown, TQuery = unknown, TParams = unknown, TR
       }
 
       logger.error("Unhandled error in Route Handler", { error: String(err) });
-      return fail(new AppError("Terjadi kesalahan internal server"));
+      const devDetail =
+        process.env.NODE_ENV !== "production" && err instanceof Error
+          ? `: ${err.message}`
+          : "";
+      return fail(new AppError(`Terjadi kesalahan internal server${devDetail}`));
     }
   };
 }
